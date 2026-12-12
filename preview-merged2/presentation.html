@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05080c" />
+  <title>MotorLab · 挑战杯三维空间项目汇报</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="presentation.css" />
+</head>
+<body class="deck-body" data-act="0">
+  <!-- Continuous Full-Viewport Three.js Spatial Stage -->
+  <div class="deck-stage" id="deckStage">
+    <canvas id="deckCanvas" aria-label="MotorLab 三维空间演示舞台"></canvas>
+    <div class="deck-vignette" aria-hidden="true"></div>
+    <div class="deck-shutter" id="deckShutter" aria-hidden="true"></div>
+
+    <!-- Subtle Optical Viewfinder Corner Registration Marks -->
+    <div class="vf-marks" aria-hidden="true">
+      <i class="vf-tl"></i><i class="vf-tr"></i><i class="vf-bl"></i><i class="vf-br"></i>
+    </div>
+
+    <!-- Live 3D-to-2D CAD Blueprint Elbow Callout Layer (Active on Act 04) -->
+    <svg class="callout-svg" id="calloutSvg" aria-hidden="true"></svg>
+    <div class="callout-pins" id="calloutPins" aria-hidden="true"></div>
+  </div>
+
+  <!-- Minimal Bare Typographic Viewfinder Header (No Pill Clutter) -->
+  <header class="deck-topbar" id="deckTopbar">
+    <div class="tb-left">
+      <span class="tb-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/>
+          <circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="32" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M32 8v7M32 49v7M8 32h7M49 32h7" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span class="tb-brand">MOTORLAB</span>
+      <span class="tb-rule" aria-hidden="true"></span>
+      <span class="tb-act-label" id="tbActBadge">01 / 09 — COVER</span>
+    </div>
+
+    <div class="tb-right">
+      <button type="button" class="tb-link tb-timer" id="tbTimer" title="5 分钟答辩计时（点击开始/暂停，双击复位）">
+        <i class="tb-timer-ind"></i>
+        <span id="tbTimerText">00:00 / 05:00</span>
+      </button>
+      <span class="tb-div" aria-hidden="true"></span>
+      <button type="button" class="tb-link" id="btnOverview" title="全览矩阵 (G)">总览<em>G</em></button>
+      <button type="button" class="tb-link" id="btnNotes" title="演讲提词与控时 (N)">提词<em>N</em></button>
+      <button type="button" class="tb-link is-copper" id="btnBackup" title="导出离线静态 HTML / PDF 备份 (B)">静态备份<em>B</em></button>
+      <button type="button" class="tb-link" id="btnFullscreen" title="全屏放映 (F)">全屏<em>F</em></button>
+    </div>
+  </header>
+
+  <!-- ================= 9 BESPOKE EDITORIAL & INSTRUMENT ACTS ================= -->
+  <main class="deck-slides" id="deckSlides">
+
+    <!-- ACT 01: SWISS EXHIBITION MONOGRAPH COVER -->
+    <section class="slide is-active" data-slide="0" aria-label="封面">
+      <div class="slide-inner layout-cover">
+        <div class="cover-editorial">
+          <div class="ed-meta stg-1">
+            <span>XAUT · 西安理工大学</span>
+            <i></i>
+            <span>CHALLENGE CUP 2026</span>
+            <i></i>
+            <span>v2.4</span>
+          </div>
+
+          <h1 class="cover-display stg-2">
+            <span class="disp-light">看得见的</span>
+            <span class="disp-heavy">电机学</span>
+          </h1>
+          <p class="cover-latin stg-2">SPATIAL ELECTRIC MACHINERY LABORATORY</p>
+
+          <p class="cover-statement stg-3">
+            以全三维参数化剖解、浏览器端电磁场真实求解与全链路公式曲线联动，重塑高校工科《电机学》虚拟实验范式。
+          </p>
+
+          <!-- Open Hairline Specification Ledger (Zero Boxes) -->
+          <dl class="spec-ledger stg-4">
+            <div><dt>04</dt><dd>核心教学样机</dd></div>
+            <div><dt>17</dt><dd>引导与课程实验</dd></div>
+            <div><dt>32×72</dt><dd>极坐标 FVM 求解</dd></div>
+            <div><dt>0</dt><dd>后端安装依赖</dd></div>
+          </dl>
+
+          <div class="cover-cue stg-5">
+            <span>实时 WebGL 三维舞台 · 可随时鼠标拖拽观测</span>
+            <em>→ / SPACE</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 02: PROBLEM STATEMENT (OPEN 3-ROW ARCHITECTURAL INDEX) -->
+    <section class="slide" data-slide="1" aria-label="痛点与破局">
+      <div class="slide-inner layout-left">
+        <div class="ed-col col-wide">
+          <div class="ed-kicker stg-1">01 — PROBLEM STATEMENT</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">电机学教学的</span>三道沟壑</h2>
+
+          <ol class="hairline-index stg-3">
+            <li>
+              <span class="hi-num">01</span>
+              <div class="hi-head">
+                <h3>磁场无形</h3>
+                <span>INVISIBLE FIELDS</span>
+              </div>
+              <p>静态板书矢量难以建立三相旋转行波与直流电枢反应的空间直觉。</p>
+            </li>
+            <li>
+              <span class="hi-num">02</span>
+              <div class="hi-head">
+                <h3>工况高危</h3>
+                <span>UNSAFE BOUNDARIES</span>
+              </div>
+              <p>弱磁飞车、全压堵转、同步失步在实物实验室易损毁绕组，无法亲验。</p>
+            </li>
+            <li>
+              <span class="hi-num">03</span>
+              <div class="hi-head">
+                <h3>知行割裂</h3>
+                <span>DISCONNECTED LOOP</span>
+              </div>
+              <p>结构剖解、等值电路公式、特性曲线与实验报告分散，缺乏实时因果。</p>
+            </li>
+          </ol>
+
+          <div class="thesis-line stg-4">
+            <span class="th-tag">破局思路</span>
+            <p>把一台真正求解物理方程的三维电磁实验室，装进零安装、可安全试错的浏览器。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 03: FOUR MACHINES (PRECISION BRAUN/LEICA SELECTOR LEDGER) -->
+    <section class="slide" data-slide="2" aria-label="四台核心教学电机">
+      <div class="slide-inner layout-left">
+        <div class="ed-col col-med">
+          <div class="ed-kicker stg-1">02 — FOUR TEACHING MACHINES</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">四机一体 · </span>参数化三维体系</h2>
+          <p class="ed-lead stg-2">覆盖本科《电机学》四大核心篇章。点击任意条目，右侧三维真机实时热切换：</p>
+
+          <div class="machine-ledger stg-3" id="act3MachineCards">
+            <button type="button" class="ml-row" data-demo-machine="transformer">
+              <span class="ml-idx">01</span>
+              <div class="ml-info">
+                <b>三相变压器 · Dyn11</b>
+                <small>三柱芯式磁路 · 主磁通 ΣΦ = 0 · 漏阻抗压降</small>
+              </div>
+              <span class="ml-math">E = 4.44 f N Φ<sub>m</sub></span>
+            </button>
+            <button type="button" class="ml-row" data-demo-machine="dc">
+              <span class="ml-idx">02</span>
+              <div class="ml-info">
+                <b>他励直流电机</b>
+                <small>2D FVM 主磁场 · 换向器剖解 · 弱磁升速边界</small>
+              </div>
+              <span class="ml-math">n = (U − I<sub>a</sub>R<sub>a</sub>) / C<sub>e</sub>Φ</span>
+            </button>
+            <button type="button" class="ml-row is-active" data-demo-machine="induction">
+              <span class="ml-idx">03</span>
+              <div class="ml-info">
+                <b>三相鼠笼异步电机</b>
+                <small>旋转磁场合成 · 转差率联动 · V/f 变频调速</small>
+              </div>
+              <span class="ml-math">n<sub>s</sub> = 60f / p</span>
+            </button>
+            <button type="button" class="ml-row" data-demo-machine="synchronous">
+              <span class="ml-idx">04</span>
+              <div class="ml-info">
+                <b>三相同步电机</b>
+                <small>凸极转子同步 · 电动/发电切换 · 功角 δ 与 V 形曲线</small>
+              </div>
+              <span class="ml-math">P = 3VE<sub>0</sub> sinδ / X<sub>s</sub></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 04: 3D EXPLODED ANATOMY + CAD BLUEPRINT CALLOUTS -->
+    <section class="slide" data-slide="3" aria-label="三维剖解与空间交互">
+      <div class="slide-inner layout-left">
+        <div class="ed-col col-slim">
+          <div class="ed-kicker stg-1">03 — SPATIAL ANATOMY</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">工业级实时剖解</span><br/>舞台优先交互</h2>
+          <p class="ed-lead stg-2">右侧直流电机已现场进入实时炸开剖解态，CAD 空间标尺自动追踪各部件三维锚点。</p>
+
+          <div class="spec-stack stg-3">
+            <div class="ss-row">
+              <span class="ss-val">40+</span>
+              <div>
+                <b>独立建模装配部件</b>
+                <p>沿装配轴平滑分离，支持按绕组、磁路、负载快速过滤高亮。</p>
+              </div>
+            </div>
+            <div class="ss-row">
+              <span class="ss-val">双向</span>
+              <div>
+                <b>电路参数反查三维实物</b>
+                <p>修改 R<sub>a</sub>、K<sub>e</sub> 等等效参数时，一键定位对应电枢或磁极部件。</p>
+              </div>
+            </div>
+            <div class="ss-row">
+              <span class="ss-val">90%</span>
+              <div>
+                <b>纯粹大画幅空间工作台</b>
+                <p>灵动岛顶栏 + 底部情境坞 + Z 键纯净投屏，课堂演示零遮挡。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-actions stg-4">
+            <button type="button" class="hair-btn" id="act4ExplodeToggle">
+              <span>合拢 / 重新炸开剖解</span>
+              <i>↻</i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 05: 3D/2D COUPLED ROTATING MAGNETIC FIELD (OPTICAL OSCILLOSCOPE) -->
+    <section class="slide" data-slide="4" aria-label="三维与二维耦合旋转磁场">
+      <div class="slide-inner layout-right">
+        <div class="ed-col col-scope">
+          <div class="ed-kicker stg-1">04 — ELECTROMAGNETIC FIELD</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">3D / 2D 耦合</span>旋转磁场</h2>
+          <p class="ed-lead stg-2">左侧异步电机轴向实时合成旋转磁场，下方示波窗帧级同步展开气隙行波与空间矢量。</p>
+
+          <!-- Optical Precision Oscilloscope Frame -->
+          <div class="scope-instrument stg-3">
+            <div class="scope-bar">
+              <span>CH1 · i<sub>A</sub> i<sub>B</sub> i<sub>C</sub>(t)</span>
+              <span>CH2 · F(θ<sub>m</sub>) AIR-GAP</span>
+              <span class="scope-live">SYNC LIVE</span>
+            </div>
+            <div class="live-scope-bay" id="act5ScopeMount"></div>
+            <i class="sc-tl"></i><i class="sc-tr"></i><i class="sc-bl"></i><i class="sc-br"></i>
+          </div>
+
+          <!-- Clean Underlined Hairline Selector (No Fat Pills) -->
+          <div class="underline-tabs stg-4" id="act5CaseBar" role="tablist" aria-label="磁场演示工况">
+            <button type="button" class="u-tab is-active" data-field-case="balanced">三相对称</button>
+            <button type="button" class="u-tab" data-field-case="phaseA">单相脉振</button>
+            <button type="button" class="u-tab" data-field-case="openB">缺 B 相椭圆</button>
+            <button type="button" class="u-tab" data-field-case="reverseSeq">反相序反转</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 06: 2D POLAR FVM MAGNETOSTATIC SOLVER (MONUMENTAL EDITORIAL PDE) -->
+    <section class="slide" data-slide="5" aria-label="纯前端极坐标 FVM 静磁场求解器">
+      <div class="slide-inner layout-right">
+        <div class="ed-col col-med">
+          <div class="ed-kicker stg-1">05 — CORE NUMERICAL SOLVER</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">纯前端</span> 2D 极坐标 FVM<br/>直流静磁场求解</h2>
+
+          <!-- Monumental Classical Mathematical Serif Equation -->
+          <figure class="pde-monument stg-2" aria-label="二维非线性静磁场控制方程">
+            <div class="pde-formula">
+              ∇ · <span class="pde-paren">(</span> <em class="pde-nu">ν(B)</em> ∇<em>A</em><sub>z</sub> <span class="pde-paren">)</span> = −<em>J</em><sub>z</sub>(<em>r</em>, <em>θ</em>)
+            </div>
+            <figcaption>NONLINEAR POLAR FINITE VOLUME MAGNETOSTATICS · REAL-TIME JS</figcaption>
+          </figure>
+
+          <p class="ed-lead stg-3">绝非预制假动画——浏览器实时离散求解主极、换向极、气隙与电枢齿槽磁位分布，真实再现电枢反应磁路畸变。</p>
+
+          <!-- Open 3-Column Hairline Telemetry Readout -->
+          <dl class="fvm-telemetry stg-3">
+            <div><dt>32 × 72</dt><dd>极坐标控制单元</dd></div>
+            <div><dt>B–H</dt><dd>铁心非线性饱和</dd></div>
+            <div><dt class="is-copper" id="act6NeutralAngle">−13.5°</dt><dd>物理中性线偏角</dd></div>
+          </dl>
+
+          <div class="underline-tabs stg-4" id="act6LoadBar">
+            <button type="button" class="u-tab" data-dc-load="0">空载 0 N·m · 磁通对称</button>
+            <button type="button" class="u-tab is-active" data-dc-load="26">重载 26 N·m · 电枢反应偏移</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 07: LIVE COUPLED SIMULATION, CHART & FORMULA FLOW -->
+    <section class="slide" data-slide="6" aria-label="实时仿真曲线与代入式公式链">
+      <div class="slide-inner layout-right">
+        <div class="ed-col col-scope">
+          <div class="ed-kicker stg-1">06 — COUPLED TELEMETRY</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">参数 · 曲线 · </span>公式同频</h2>
+
+          <!-- Precision Metal Rail Slider (Open, No Box) -->
+          <div class="rail-control stg-3">
+            <div class="rc-top">
+              <span class="rc-name">同步电机负载转矩 <em>T</em><sub>L</sub></span>
+              <b class="rc-val" id="act7LoadVal">18.0 N·m</b>
+            </div>
+            <input type="range" class="metal-slider" id="act7LoadSlider" min="-25" max="36" step="0.5" value="18" aria-label="演示负载转矩滑块" />
+            <div class="rc-readouts">
+              <span>功角 δ <b id="act7Delta">—</b></span>
+              <span>定子电流 I<sub>a</sub> <b id="act7Current">—</b></span>
+              <span>功率因数 cosφ <b id="act7Pf">—</b></span>
+            </div>
+          </div>
+
+          <!-- Sharp Hairline Chart Instrument -->
+          <div class="chart-instrument stg-3">
+            <div class="ci-head">
+              <span>LIVE CHARACTERISTIC</span>
+              <div class="ci-tabs" id="act7ChartTabs">
+                <button type="button" data-sync-chart="pdelta" class="is-active">P–δ 功角</button>
+                <button type="button" data-sync-chart="vcurve">V 形曲线</button>
+              </div>
+            </div>
+            <div class="lc-canvas-wrap"><canvas id="act7ChartCanvas"></canvas></div>
+          </div>
+
+          <!-- Open 2x2 Hairline-Ruled Formula Ledger -->
+          <div class="formula-ledger stg-4" id="act7ChainList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 08: PEDAGOGY & DELIVERY (SWISS 2x2 HAIRLINE SPEC MATRIX — ZERO BOXES!) -->
+    <section class="slide" data-slide="7" aria-label="教学闭环与工程落地">
+      <div class="slide-inner layout-right">
+        <div class="ed-col col-wide-r">
+          <div class="ed-kicker stg-1">07 — PEDAGOGY &amp; ARCHITECTURE</div>
+          <h2 class="ed-title stg-2"><span class="t-mute">教学闭环与</span>零门槛交付</h2>
+
+          <div class="swiss-matrix stg-3">
+            <span class="sm-cross" aria-hidden="true">+</span>
+            <article class="sm-cell">
+              <div class="sm-num">17</div>
+              <h3>引导与课程实验</h3>
+              <p>9 项运行原理 + 8 项高校标准课内实验；一键设参、稳态判据校验、自动采录并导出 CSV。</p>
+            </article>
+            <article class="sm-cell">
+              <div class="sm-num is-copper">0</div>
+              <h3>高危试错风险</h3>
+              <p>支持安全触发弱磁飞车、全压堵转、同步失步与变压器过载，实时弹出教材级机理告警。</p>
+            </article>
+            <article class="sm-cell">
+              <div class="sm-num">360°</div>
+              <h3>双向设计与自动报告</h3>
+              <p>按目标估算或手动改等值电路参数，自动执行性能体检评分，一键导出独立 HTML / PDF 报告。</p>
+            </article>
+            <article class="sm-cell">
+              <div class="sm-num is-cyan">1 HTML</div>
+              <h3>纯前端单文件离线交付</h3>
+              <p>零后端、Three.js 按需懒加载与高刷自适应调度，支持 PWA 离线缓存与单文件混淆分发。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 09: OPEN CINEMA END-CREDITS CLOSING (ZERO MODAL BOX COVERING MOTOR!) -->
+    <section class="slide" data-slide="8" aria-label="总结与现场演示">
+      <div class="slide-inner layout-cinema-end">
+        <div class="end-baseline">
+          <div class="ed-meta stg-1">
+            <span>MOTORLAB v2.4.0</span>
+            <i></i>
+            <span>西安理工大学 · 挑战杯参赛作品</span>
+          </div>
+          <h2 class="end-headline stg-2">
+            <span class="t-mute">让抽象电磁场，</span>成为可见直觉。
+          </h2>
+          <div class="end-foot stg-3">
+            <p class="end-thanks">三维剖解 · 耦合磁场 · 真实数值求解 · 零门槛教学实验台<br/>感谢各位评委老师聆听，敬请批评指正。</p>
+            <div class="end-actions">
+              <a class="arch-btn is-solid" href="index.html#/machine/induction">
+                <span>进入三维实验台</span>
+                <i>↗</i>
+              </a>
+              <button type="button" class="arch-btn" id="closingBackupBtn">
+                <span>导出静态离线备份 / PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Architectural Stepper + 1.5px Full-Width Bottom Copper Progress Beam -->
+  <nav class="deck-stepper" id="deckNav" aria-label="幻灯片翻页">
+    <button type="button" class="step-btn" id="btnPrev" aria-label="上一幕" title="上一幕 (←)">←</button>
+    <span class="step-num"><b id="navCur">01</b><em>/ 09</em></span>
+    <button type="button" class="step-btn is-next" id="btnNext" aria-label="下一幕" title="下一幕 (→ / Space)">→</button>
+  </nav>
+  <div class="progress-rail" aria-hidden="true"><i id="progressBeam"></i></div>
+
+  <!-- Speaker Notes Drawer (N) -->
+  <aside class="notes-drawer" id="notesDrawer" aria-hidden="true">
+    <div class="notes-head">
+      <div>
+        <span class="ed-kicker">SPEAKER SCRIPT · 5 MIN PACING</span>
+        <b id="notesBudget">建议节奏 00:00 – 00:25</b>
+      </div>
+      <button type="button" class="modal-close" id="notesClose" aria-label="关闭提词器">×</button>
+    </div>
+    <p class="notes-body" id="notesBody"></p>
+  </aside>
+
+  <!-- Slide Matrix Modal (G) -->
+  <div class="deck-modal" id="overviewModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card overview-card" role="dialog" aria-modal="true" aria-label="全览跳页矩阵">
+      <header class="modal-head">
+        <div>
+          <span class="ed-kicker">INDEX MATRIX · Q&amp;A JUMP</span>
+          <h3>全 9 幕空间演示索引</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+      </header>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </section>
+  </div>
+
+  <!-- Static Backup Modal (B) -->
+  <div class="deck-modal" id="backupModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card backup-card" role="dialog" aria-modal="true" aria-label="导出静态备份">
+      <header class="modal-head">
+        <div>
+          <span class="ed-kicker">STATIC ARCHIVE · NO WEBGL REQUIRED</span>
+          <h3>生成高清静态离线备份</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+      </header>
+      <p class="backup-desc">自动遍历全部 9 幕三维舞台，逐幕渲染高清 3D 静帧与实时 2D 示波/曲线画面，打包为无需显卡与网络的独立静态文件，满足赛前 PDF 存档与答辩 U 盘应急。</p>
+      <div class="backup-progress" id="backupProgressWrap" hidden>
+        <div class="bp-bar"><i id="backupBarFill"></i></div>
+        <span id="backupStatusText">正在渲染第 1 / 9 幕…</span>
+      </div>
+      <div class="backup-actions">
+        <button type="button" class="arch-btn is-solid" id="doExportStaticHtml">下载单文件静态 HTML 备份</button>
+        <button type="button" class="arch-btn" id="doPrintPdf">渲染并打印 / 另存为 16:9 PDF</button>
+      </div>
+      <p class="backup-tip">打印 PDF 时请勾选浏览器打印弹窗中的「背景图形」、边距设为「无」，即可输出 9 页无白边 16:9 高清矢量演示文稿。</p>
+    </section>
+  </div>
+
+  <!-- Hidden Print-Only 9-Page 16:9 Static Sheet -->
+  <div class="print-deck" id="printDeck" aria-hidden="true"></div>
+
+  <!-- MotorLab Live 3D + Physics Core -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="core/utils.js"></script>
+  <script src="core/theme.js"></script>
+  <script src="core/materials.js"></script>
+  <script src="core/mmf3phase.js"></script>
+  <script src="core/dc-magnetostatics.js"></script>
+  <script src="core/field-mmf-viz.js"></script>
+  <script src="core/field-panel.js"></script>
+  <script src="core/stage.js"></script>
+  <script src="core/charts.js"></script>
+  <script src="core/formula.js"></script>
+  <script src="machines/transformer.js"></script>
+  <script src="machines/dc.js"></script>
+  <script src="machines/induction.js"></script>
+  <script src="machines/synchronous.js"></script>
+  <script src="presentation.js"></script>
+</body>
+</html>

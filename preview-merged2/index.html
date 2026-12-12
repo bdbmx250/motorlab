@@ -1,0 +1,854 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f5f7" />
+  <script>
+    (function () {
+      try {
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (keys) {
+            var CURRENT_CACHE = 'motorlab-shell-v34-spatial-ui';
+            keys.forEach(function (key) {
+              if (key.indexOf('motorlab') === 0 && key !== CURRENT_CACHE) caches.delete(key);
+            });
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("motorlab-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") theme = "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f3f5f7" : "#0b1117");
+    })();
+  </script>
+  <meta name="application-name" content="MotorLab" />
+  <title>电机学虚拟实验室 · MotorLab</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="vendor/driver/driver.css" />
+  <link rel="stylesheet" href="guide.css" />
+  <link rel="stylesheet" href="core/guide-pet.css" />
+  <link rel="stylesheet" href="features/ui/home/home.css?v=13" />
+  <link rel="stylesheet" href="perf-lite.css?v=1" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-left">
+        <button class="brand" id="brandHome" type="button" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+              <circle cx="32" cy="32" r="17.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="32" cy="32" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M32 7v8M32 49v8M7 32h8M49 32h8M14.3 14.3l5.7 5.7M44 44l5.7 5.7M49.7 14.3L44 20M20 44l-5.7 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-kicker">MOTORLAB</span>
+            <span class="brand-title">电机学虚拟实验室</span>
+          </span>
+        </button>
+
+        <button class="back-home" id="backHome" type="button" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
+          <span>展厅</span>
+        </button>
+      </div>
+
+      <div class="titlebar-center">
+        <nav class="machine-tabs" id="machineTabs" aria-label="机型切换" hidden></nav>
+        <nav class="home-crumb mh-nav" id="homeCrumb" aria-label="首页导航">
+          <a href="#mlHero" data-scroll="mlHero" class="is-current">交互展厅</a>
+          <a href="#mhCatalog" data-scroll="mhCatalog" data-tab="principle">运行实验</a>
+          <a href="#mhCatalog" data-scroll="mhCatalog" data-tab="course">课程实验</a>
+          <a href="#mhAbilities" data-scroll="mhAbilities">核心能力</a>
+        </nav>
+      </div>
+
+      <div class="titlebar-actions">
+        <button class="top-action install-action" id="installApp" type="button" hidden title="把 MotorLab 安装为桌面应用">安装应用</button>
+        <button class="top-action lab-action" id="labBtn" type="button" hidden title="打开测量实验任务">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h4M9 3v4.2L4.6 15a1.6 1.6 0 0 0 1.4 2.4h8a1.6 1.6 0 0 0 1.4-2.4L11 7.2V3"/><path d="M6.8 12h6.4"/></svg>
+          <span>实验任务</span>
+        </button>
+        <button class="top-action" id="knowledgeTop" type="button" hidden title="打开原理讲解 (K)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H9v14H5.5A1.5 1.5 0 0 0 4 18.5v-14ZM16 4.5A1.5 1.5 0 0 0 14.5 3H11v14h3.5A1.5 1.5 0 0 1 16 18.5v-14Z"/></svg>
+          <span>原理讲解</span>
+        </button>
+        <button class="perf-chip" id="perfChip" type="button" aria-expanded="false" aria-controls="perfPanel" title="性能与刷新率设置">
+          <span class="perf-live" aria-hidden="true"></span>
+          <span id="perfChipText">— FPS · 均衡</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12V9M8 12V4M13 12V7"/></svg>
+        </button>
+        <button class="top-action zen-toggle" id="zenBtn" type="button" hidden aria-pressed="false" title="纯净沉浸观测模式 (Z)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13"/></svg>
+          <span>沉浸</span>
+        </button>
+        <button class="top-action theme-toggle" id="themeToggle" type="button" aria-pressed="false" title="切换到深色">深色</button>
+        <div class="window-controls" aria-label="窗口控制">
+          <button type="button" id="winMin" aria-label="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+          <button type="button" id="winMax" aria-label="最大化"><svg viewBox="0 0 12 12" class="max-icon"><rect x="2" y="2" width="8" height="8" rx=".5"/></svg><svg viewBox="0 0 12 12" class="restore-icon"><rect x="3.5" y="1.5" width="7" height="7" rx=".5"/><path d="M1.5 3.5h7v7h-7z"/></svg></button>
+          <button type="button" id="winClose" class="is-close" aria-label="关闭"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <button class="zen-exit-pill" id="zenExitBtn" type="button" hidden aria-label="退出沉浸观测模式">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v2.5A1.5 1.5 0 0 1 5.5 7H3M17 7h-2.5A1.5 1.5 0 0 1 13 5.5V3M13 17v-2.5a1.5 1.5 0 0 1 1.5-1.5H17M3 13h2.5A1.5 1.5 0 0 1 7 14.5V17"/></svg>
+      <span>退出沉浸</span>
+      <kbd>Z</kbd>
+    </button>
+
+    <aside class="lab-panel" id="labPanel" aria-hidden="true">
+      <header class="lab-head">
+        <div><span class="lab-kicker">LAB / 测量实验</span><h3 id="labTitle">实验任务</h3></div>
+        <button class="lab-close" id="labClose" type="button" aria-label="关闭实验面板"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+      </header>
+      <div class="lab-body" id="labBody"></div>
+    </aside>
+
+    <section class="perf-panel" id="perfPanel" aria-hidden="true">
+      <header class="perf-head">
+        <div><span class="perf-kicker">PERFORMANCE / 性能</span><h3>画质与刷新率</h3></div>
+        <button class="perf-close" id="perfClose" type="button" aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+      </header>
+      <div class="perf-stats">
+        <div><b id="perfFps">—</b><span>FPS</span></div>
+        <div><b id="perfFrame">—</b><span>FRAME</span></div>
+        <div><b id="perfDraws">—</b><span>DRAWS</span></div>
+        <div><b id="perfTris">—</b><span>TRIS</span></div>
+        <div><b id="perfHz">检测中</b><span>DISPLAY</span></div>
+      </div>
+      <p class="perf-gpu" id="perfGpu">GPU 检测中</p>
+      <p class="perf-warning" id="perfWarning" hidden>当前 FPS 低于上限：瓶颈在 GPU / 画质，而不是刷新率上限。试试“流畅”画质或降低窗口分辨率。</p>
+      <div class="perf-group">
+        <div class="perf-group-head"><span>画质</span><b id="perfQualityLabel">均衡</b></div>
+        <div class="perf-options">
+          <button type="button" data-quality="auto">自动</button>
+          <button type="button" data-quality="low">流畅</button>
+          <button type="button" data-quality="balanced">均衡</button>
+          <button type="button" data-quality="high">高清</button>
+        </div>
+      </div>
+      <div class="perf-group">
+        <div class="perf-group-head"><span>刷新率上限</span><b id="perfFpsLabel">跟随显示器</b></div>
+        <div class="perf-options perf-fps-options">
+          <button type="button" data-fps="auto">自动</button>
+          <button type="button" data-fps="60">60</button>
+          <button type="button" data-fps="90">90</button>
+          <button type="button" data-fps="120">120</button>
+          <button type="button" data-fps="144">144</button>
+          <button type="button" data-fps="240">240</button>
+          <button type="button" data-fps="unlimited">无上限</button>
+        </div>
+      </div>
+      <div class="perf-group">
+        <div class="perf-group-head"><span>场景光线</span><b id="perfAmbienceLabel">暖光展台</b></div>
+        <div class="perf-options perf-ambience-options">
+          <button type="button" data-ambience="warm">暖光</button>
+          <button type="button" data-ambience="cool">冷光</button>
+        </div>
+      </div>
+      <p class="perf-note">“自动”会在帧耗时偏高时降为流畅档。60Hz 屏幕最多 60fps；高刷屏可尝试“自动 / 240 / 无上限”。</p>
+    </section>
+
+    <!-- ================= HOME: INTERACTIVE ELECTRIC MACHINE EXHIBITION ================= -->
+    <main class="view home-view ml-home" id="homeView" data-showcase="induction">
+      <div class="mh-ambient" aria-hidden="true">
+        <div class="mh-ambient-orb"></div>
+        <div class="mh-ambient-grid"></div>
+      </div>
+
+      <section class="mh-showroom" id="mhShowroom" aria-labelledby="mhTitle">
+        <div class="mh-showroom-main">
+          <div class="mh-editorial" id="mhEditorial">
+            <div class="mh-eyebrow">
+              <span class="mh-eyebrow-dot" aria-hidden="true"></span>
+              <span class="mh-eyebrow-idx" id="mhIndex">03 / 04</span>
+              <span class="mh-eyebrow-sep" aria-hidden="true">·</span>
+              <span id="mhCategory">旋转磁场 · 交流感应</span>
+            </div>
+
+            <h1 class="mh-title" id="mhTitle">三相异步电机</h1>
+            <p class="mh-en" id="mhEn">THREE-PHASE SQUIRREL-CAGE INDUCTION MOTOR</p>
+            <p class="mh-desc" id="mhDesc">三相对称绕组建立匀速旋转磁场，切割鼠笼导条感应转子电流；实时观察气隙行波合成、转差率与 V/f 变频调速响应。</p>
+
+            <div class="mh-formula-plaque" id="mhFormulaPlaque" aria-label="核心物理公式">
+              <span class="mh-formula-label" id="mhFormulaLabel">CORE LAW</span>
+              <code class="mh-formula-eq" id="mhFormulaEq">nₛ = 60f / p  ·  s = (nₛ − n) / nₛ</code>
+            </div>
+
+            <div class="mh-cta-row">
+              <a class="mh-btn mh-btn-primary" id="mhEnterBtn" href="#/machine/induction">
+                <span>进入三维实验台</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5L15.5 10 11 14.5"/></svg>
+              </a>
+              <a class="mh-btn mh-btn-ghost" href="#mhCatalog" data-scroll="mhCatalog" data-tab="principle">
+                <span>17 项互动实验</span>
+              </a>
+            </div>
+
+            <div class="mh-quick-wrap">
+              <span class="mh-quick-label">本机直达实验</span>
+              <div class="mh-quick-exps" id="mhQuickExps">
+                <a href="#/machine/induction/exp/slip">转差率与负载</a>
+                <a href="#/machine/induction/exp/vf">V/f 变频调速</a>
+                <a href="#/machine/induction/exp/locked">堵转试验</a>
+                <a href="#/machine/induction/exp/course-ind-start">3C 直接起动 / Y-Δ</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mh-stage" id="mhStage">
+            <div class="mh-stage-halo" aria-hidden="true"></div>
+            <svg class="mh-compass-ring" viewBox="0 0 520 520" aria-hidden="true">
+              <circle cx="260" cy="260" r="228" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 8" opacity=".45"/>
+              <circle cx="260" cy="260" r="190" fill="none" stroke="currentColor" stroke-width="1" opacity=".2"/>
+              <circle cx="260" cy="260" r="144" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 10" opacity=".24"/>
+              <g stroke="currentColor" stroke-width="1.2" opacity=".42">
+                <line x1="260" y1="20" x2="260" y2="36"/>
+                <line x1="260" y1="484" x2="260" y2="500"/>
+                <line x1="20" y1="260" x2="36" y2="260"/>
+                <line x1="484" y1="260" x2="500" y2="260"/>
+              </g>
+            </svg>
+
+            <div class="mh-stage-tilt" id="mhStageTilt">
+              <figure class="mh-stage-model" data-stage-machine="transformer">
+                <img src="assets/home/transformer-800.webp" alt="三相三柱芯式变压器三维剖视图" width="800" height="600" />
+              </figure>
+              <figure class="mh-stage-model" data-stage-machine="dc">
+                <img src="assets/home/dc-800.webp" alt="他励直流电机三维剖视图" width="800" height="600" />
+              </figure>
+              <figure class="mh-stage-model is-active" data-stage-machine="induction">
+                <img src="assets/home/induction-800.webp" alt="三相鼠笼异步电机三维剖视图" width="800" height="600" />
+              </figure>
+              <figure class="mh-stage-model" data-stage-machine="synchronous">
+                <img src="assets/home/synchronous-800.webp" alt="三相凸极同步电机三维剖视图" width="800" height="600" />
+              </figure>
+              <div class="mh-pedestal-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="mh-spec-chips" id="mhSpecChips" aria-label="样机特征">
+              <span class="mh-spec-chip">10 部件三维剖解</span>
+              <span class="mh-spec-chip">2D 气隙行波示波</span>
+              <span class="mh-spec-chip">Kloss 特性曲线</span>
+            </div>
+
+            <div class="mh-stage-arrows" aria-label="切换展示机型">
+              <button type="button" class="mh-arrow-btn" id="mhPrevBtn" aria-label="上一台电机" title="上一台电机 (←)">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
+              </button>
+              <button type="button" class="mh-arrow-btn" id="mhNextBtn" aria-label="下一台电机" title="下一台电机 (→)">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="mh-selector" id="mhSelector" aria-label="四台教学电机展台">
+          <div class="mh-selector-track" id="mhSelectorTrack">
+            <span class="mh-selector-pill" id="mhSelectorPill" aria-hidden="true"></span>
+            <button type="button" class="mh-sel-item" data-showcase-pick="transformer" style="--mc:#4d7ea8">
+              <span class="mh-sel-num">01</span>
+              <span class="mh-sel-thumb"><img src="assets/home/transformer-800.webp" alt="" width="800" height="600" /></span>
+              <span class="mh-sel-copy"><b>变压器</b><small>主磁通 · 变比</small></span>
+            </button>
+            <button type="button" class="mh-sel-item" data-showcase-pick="dc" style="--mc:#c2722c">
+              <span class="mh-sel-num">02</span>
+              <span class="mh-sel-thumb"><img src="assets/home/dc-800.webp" alt="" width="800" height="600" /></span>
+              <span class="mh-sel-copy"><b>直流电机</b><small>主磁场 · 换向</small></span>
+            </button>
+            <button type="button" class="mh-sel-item is-active" data-showcase-pick="induction" style="--mc:#2d856b">
+              <span class="mh-sel-num">03</span>
+              <span class="mh-sel-thumb"><img src="assets/home/induction-800.webp" alt="" width="800" height="600" /></span>
+              <span class="mh-sel-copy"><b>三相异步电机</b><small>旋转磁场 · 转差</small></span>
+            </button>
+            <button type="button" class="mh-sel-item" data-showcase-pick="synchronous" style="--mc:#6c5ea3">
+              <span class="mh-sel-num">04</span>
+              <span class="mh-sel-thumb"><img src="assets/home/synchronous-800.webp" alt="" width="800" height="600" /></span>
+              <span class="mh-sel-copy"><b>三相同步电机</b><small>功角 · V 形曲线</small></span>
+            </button>
+          </div>
+          <div class="mh-selector-meta" aria-hidden="true">
+            <span><kbd>←</kbd><kbd>→</kbd> 切换展机</span>
+            <span>·</span>
+            <span>双击直接进入实验台</span>
+          </div>
+        </nav>
+      </section>
+
+      <section class="mh-section mh-catalog" id="mhCatalog" aria-labelledby="mhCatalogTitle">
+        <div class="mh-section-head">
+          <div>
+            <span class="mh-section-kicker">EXPERIMENT ATLAS / 互动实验矩阵</span>
+            <h2 class="mh-h2" id="mhCatalogTitle">一键直达 17 项电机学实验</h2>
+          </div>
+          <div class="mh-catalog-controls">
+            <div class="mh-tabs" role="tablist" aria-label="实验类别">
+              <button type="button" role="tab" class="is-active" aria-selected="true" data-kind-tab="principle">运行原理实验 <small>9</small></button>
+              <button type="button" role="tab" aria-selected="false" data-kind-tab="course">课程实验 <small>8</small></button>
+            </div>
+            <div class="mh-machine-filter" id="mhMachineFilter" role="group" aria-label="按机型筛选">
+              <button type="button" data-filter-machine="all" class="is-active">全部</button>
+              <button type="button" data-filter-machine="transformer">变压器</button>
+              <button type="button" data-filter-machine="dc">直流</button>
+              <button type="button" data-filter-machine="induction">异步</button>
+              <button type="button" data-filter-machine="synchronous">同步</button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="mh-exp-grid" data-kind-panel="principle">
+          <li data-exp-machine="transformer"><a href="#/machine/transformer/exp/ratio" style="--mc:#4d7ea8">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>变压器</small><em>PRINCIPLE</em></span>
+            <b>变比与空载测量</b>
+            <p>验证 Dyn11 线电压比 K 与空载主磁通建立规律</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="transformer"><a href="#/machine/transformer/exp/load" style="--mc:#4d7ea8">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>变压器</small><em>PRINCIPLE</em></span>
+            <b>负载特性与电压调整</b>
+            <p>观察负载率变化对二次侧压降、漏磁与效率的影响</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="dc"><a href="#/machine/dc/exp/noLoad" style="--mc:#c2722c">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>直流电机</small><em>PRINCIPLE</em></span>
+            <b>空载励磁特性</b>
+            <p>调节他励电流，绘制磁化曲线与弱磁升速边界</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="dc"><a href="#/machine/dc/exp/mech" style="--mc:#c2722c">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>直流电机</small><em>PRINCIPLE</em></span>
+            <b>机械特性</b>
+            <p>加载对比转速降落、电枢反应偏移与硬机械特性</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="induction"><a href="#/machine/induction/exp/slip" style="--mc:#2d856b">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相异步电机</small><em>PRINCIPLE</em></span>
+            <b>转差率与负载</b>
+            <p>追踪工作点沿 Kloss 曲线爬升与转差频率联动</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="induction"><a href="#/machine/induction/exp/vf" style="--mc:#2d856b">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相异步电机</small><em>PRINCIPLE</em></span>
+            <b>V/f 变频调速</b>
+            <p>恒压频比平滑调速，维持气隙磁通幅值恒定</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="induction"><a href="#/machine/induction/exp/locked" style="--mc:#2d856b">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相异步电机</small><em>PRINCIPLE</em></span>
+            <b>堵转试验</b>
+            <p>低压安全堵转观测 s = 1 时的起动电流与阻抗压降</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="synchronous"><a href="#/machine/synchronous/exp/pdelta" style="--mc:#6c5ea3">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相同步电机</small><em>PRINCIPLE</em></span>
+            <b>功角特性</b>
+            <p>实时可视化功角 δ 随转矩张开及 90° 失步极限</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="synchronous"><a href="#/machine/synchronous/exp/vcurve" style="--mc:#6c5ea3">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相同步电机</small><em>PRINCIPLE</em></span>
+            <b>V 形曲线</b>
+            <p>调节励磁电流穿越欠励、cosφ = 1 谷底与过励区</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+        </ul>
+
+        <ul class="mh-exp-grid" data-kind-panel="course" hidden>
+          <li data-exp-machine="dc"><a href="#/machine/dc/exp/course-dc-cold" style="--mc:#c2722c">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>直流电机</small><em>COURSE 1A</em></span>
+            <b>1A 电枢冷态电阻</b>
+            <p>直流伏安法测算电枢回路冷态电阻并记录校验</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="dc"><a href="#/machine/dc/exp/course-dc-start" style="--mc:#c2722c">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>直流电机</small><em>COURSE 1B</em></span>
+            <b>1B 启动与调速</b>
+            <p>对比降压起动、调压调速与弱磁升速完整工况</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="transformer"><a href="#/machine/transformer/exp/course-tr-noload" style="--mc:#4d7ea8">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>变压器</small><em>COURSE 2A</em></span>
+            <b>2A 三相变压器空载</b>
+            <p>测取空载电流、空载损耗及激磁导纳核心参数</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="transformer"><a href="#/machine/transformer/exp/course-tr-short" style="--mc:#4d7ea8">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>变压器</small><em>COURSE 2B</em></span>
+            <b>2B 三相变压器短路</b>
+            <p>低压短路测定短路阻抗压降、铜耗与功率因数</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="induction"><a href="#/machine/induction/exp/course-ind-noload" style="--mc:#2d856b">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相异步电机</small><em>COURSE 3A</em></span>
+            <b>3A 异步电机空载</b>
+            <p>阶梯降压分离铁耗与机械损耗，拟合空载特性</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="induction"><a href="#/machine/induction/exp/course-ind-start" style="--mc:#2d856b">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相异步电机</small><em>COURSE 3C</em></span>
+            <b>3C 直接起动 / Y-Δ 对比</b>
+            <p>量化全压直接起动与星-三角减压起动电流冲击比</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="synchronous"><a href="#/machine/synchronous/exp/course-sync-noload" style="--mc:#6c5ea3">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相同步电机</small><em>COURSE 4A</em></span>
+            <b>4A 同步发电机空载</b>
+            <p>切入发电工况，测取空载电动势与励磁饱和特性</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+          <li data-exp-machine="synchronous"><a href="#/machine/synchronous/exp/course-sync-short" style="--mc:#6c5ea3">
+            <span class="mh-exp-top"><i class="mh-exp-dot"></i><small>三相同步电机</small><em>COURSE 4B</em></span>
+            <b>4B 同步发电机短路</b>
+            <p>测定三相稳态短路特性并推算同步电抗不饱和值</p>
+            <span class="mh-exp-go">进入实验 <i>→</i></span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="mh-section mh-abilities" id="mhAbilities" aria-labelledby="mhAbilitiesTitle">
+        <div class="mh-section-head">
+          <div>
+            <span class="mh-section-kicker">SPATIAL WORKBENCH / 空间实验台架构</span>
+            <h2 class="mh-h2" id="mhAbilitiesTitle">为课堂演示与自主实验而重塑</h2>
+          </div>
+          <dl class="mh-stats-inline">
+            <div><dt>4</dt><dd>台三维样机</dd></div>
+            <div><dt>17</dt><dd>个引导实验</dd></div>
+            <div><dt>2D+3D</dt><dd>耦合场视窗</dd></div>
+          </dl>
+        </div>
+
+        <div class="mh-ability-grid">
+          <article class="mh-ability-card">
+            <div class="mh-ability-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="13" opacity=".35"/>
+                <circle cx="18" cy="18" r="8"/>
+                <path d="M18 5v4M18 27v4M5 18h4M27 18h4M9 9l3 3M24 24l3 3"/>
+              </svg>
+            </div>
+            <h3>90% 舞台优先 · 剖解与透视</h3>
+            <p>悬浮情境工作台将绝大部分画幅归还给三维电机本体，支持外壳一键剖解、逐部件高亮与一键纯净沉浸演示。</p>
+          </article>
+          <article class="mh-ability-card">
+            <div class="mh-ability-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 21c3.5-8 7-8 10.5 0s7 8 10.5 0 4.5-6 7-2"/>
+                <path d="M4 15c3.5-5 7-5 10.5 0s7 5 10.5 0" opacity=".45"/>
+                <line x1="4" y1="28" x2="32" y2="28" opacity=".35"/>
+              </svg>
+            </div>
+            <h3>磁场求解 · 实时曲线与公式链</h3>
+            <p>内置三相气隙行波分解与直流极坐标有限体积静磁场求解器，拖动滑块同步驱动三维磁场、特性曲线与代入式公式链。</p>
+          </article>
+          <article class="mh-ability-card">
+            <div class="mh-ability-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="5" width="22" height="26" rx="3.5"/>
+                <path d="M12 12h12M12 17h12M12 22h7"/>
+                <circle cx="24" cy="23" r="2.2"/>
+              </svg>
+            </div>
+            <h3>测量记录 · 电机设计与报告导出</h3>
+            <p>内置 17 项分步实验数据采录、一键稳态校验、等值电路参数双向设计估算，支持独立 HTML / PDF 与 CSV 导出。</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="mh-footer">
+        <span>MotorLab <b id="appVersion">v2.4.0</b>（竞赛版）</span>
+        <span>西安理工大学 · 电机学虚拟仿真实验平台</span>
+        <span>纯前端离线运行 · 浏览器直开</span>
+      </footer>
+    </main>
+
+    <!-- ================= WORKBENCH: STAGE-FIRST SPATIAL LAB ================= -->
+    <main class="view workbench-view" id="workbenchView" hidden>
+      <canvas id="viewport" aria-label="可交互的电机三维剖切模型"></canvas>
+      <div class="scene-veil" id="sceneVeil" aria-hidden="true">
+        <div class="veil-pill">
+          <span class="veil-ring" aria-hidden="true"></span>
+          <span id="sceneVeilText">切换机型 · 预编译场景</span>
+        </div>
+      </div>
+      <div class="scene-wash" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <!-- Compact floating live telemetry HUD (visible when right console is tucked away) -->
+      <button class="stage-telemetry" id="stageTelemetry" type="button" title="点击展开完整运行调参面板" hidden>
+        <div class="st-head">
+          <span class="st-dot" id="stDot"></span>
+          <b class="st-state" id="stState">运行中</b>
+          <span class="st-hint">调参 ›</span>
+        </div>
+        <div class="st-metrics" id="stMetrics"></div>
+        <div class="st-warn" id="stWarn" hidden></div>
+      </button>
+
+      <!-- Legacy-compatible experiment bar: distilled into a crisp synchronous motor/gen pill -->
+      <div class="experiment-bar" id="experimentBar">
+        <div class="experiment-copy"><span>EXPERIMENT / 当前实验</span><b id="experimentName">运行特性</b></div>
+        <div class="experiment-actions">
+          <button type="button" id="topRun">暂停</button>
+          <button type="button" id="topReset">复位</button>
+          <div class="mode-switch" id="modeSwitch" hidden>
+            <button type="button" data-run-mode="motor" class="is-active">电动</button>
+            <button type="button" data-run-mode="generator">发电</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-status">
+        <span class="status-dot"></span>
+        <span id="stageMode">STRUCTURE / CUTAWAY</span>
+        <i></i>
+        <span id="stageAngle">θ 000.0°</span>
+      </div>
+      <div class="explode-hint" id="explodeHint">外壳剖解模式 · 拖动旋转查看内部结构</div>
+
+      <aside class="panel structure-panel" id="structurePanel">
+        <div class="panel-meta"><span>STRUCTURE EXPLORER</span><span id="partCount">10 MODULES</span><button class="panel-collapse" type="button" data-collapse="structure" aria-expanded="true" title="收起结构面板">‹</button></div>
+        <div class="left-nav" id="leftNav" role="tablist" aria-label="实验导航">
+          <button type="button" data-left-view="structure" class="is-active">结构</button>
+          <button type="button" data-left-view="winding">绕组</button>
+          <button type="button" data-left-view="field">磁场</button>
+          <button type="button" data-left-view="load">负载</button>
+          <button type="button" data-left-view="wave">波形</button>
+        </div>
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">结构解剖</span>
+            <h2 id="structureTitle">定子与转子</h2>
+          </div>
+          <div class="mass-gauge" id="massGauge"><b>57</b><span>KG</span></div>
+        </div>
+        <p class="panel-lead">点击部件，观察它在能量转换中的角色。</p>
+        <div class="parts-list" id="partsList"></div>
+        <div class="part-detail" id="partDetail"></div>
+        <div class="panel-foot"><span>ASSEMBLY / CUTAWAY</span><span id="structureFoot">12S · 8P</span></div>
+      </aside>
+
+      <aside class="panel console-panel" id="consolePanel">
+        <div class="panel-meta"><span>LIVE DRIVE CONSOLE</span><span id="consoleTag">SIMULATION</span><button class="panel-collapse" type="button" data-collapse="console" aria-expanded="true" title="收起参数面板">›</button></div>
+
+        <div class="console-tabs" id="consoleTabs" role="tablist" aria-label="控制台页面">
+          <button type="button" role="tab" data-console-tab="run" class="is-active" aria-selected="true">
+            <b>运行</b><small>RUN</small>
+          </button>
+          <button type="button" role="tab" data-console-tab="design" aria-selected="false">
+            <b>设计</b><small>DESIGN</small>
+          </button>
+          <button type="button" role="tab" data-console-tab="report" aria-selected="false">
+            <b>报告</b><small>REPORT</small>
+          </button>
+        </div>
+
+        <div class="console-tab-panel" id="runPanel">
+          <div class="console-head">
+            <div>
+              <span class="panel-kicker" id="consoleKicker">运行控制</span>
+              <h2 id="consoleTitle">运行控制</h2>
+              <p id="consoleLead">调节参数，实时观察电磁响应。</p>
+            </div>
+            <div class="run-chip" id="runChip"><span></span>RUN</div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+          <div class="slider-stack" id="sliderStack"></div>
+
+          <div class="chart-card" id="chartCard">
+            <div class="chart-head">
+              <div><span class="chart-kicker">LIVE TELEMETRY</span><b id="chartTitle">实时曲线</b></div>
+              <div class="chart-head-actions">
+                <div class="chart-view-toggle" id="chartViewToggle" role="tablist" aria-label="显示内容">
+                  <button type="button" data-chart-view="curve" class="is-active">曲线</button>
+                  <button type="button" data-chart-view="formula">公式链</button>
+                </div>
+                <button type="button" class="chart-legend-toggle" id="legendToggle" aria-pressed="true" title="显示或隐藏图例">图例</button>
+                <div class="chart-tabs" id="chartTabs"></div>
+              </div>
+            </div>
+            <section class="formula-chain" id="formulaChain">
+              <div class="chain-head">
+                <span>参数 → 公式 → 结果</span>
+                <b>LIVE</b>
+              </div>
+              <div class="chain-list" id="chainList"></div>
+              <p class="chain-note" id="chainNote">拖动上方滑块，公式代入值和结果会同步变化。</p>
+            </section>
+            <div class="chart-canvas-wrap"><canvas id="telemetryChart"></canvas><div class="chart-note" id="chartNote"></div></div>
+            <div class="chart-foot">
+              <div class="chart-legend" id="chartLegend"></div>
+              <div class="chart-readout" id="chartReadout"></div>
+            </div>
+          </div>
+
+          <div class="data-strip" id="dataStrip"></div>
+          <button class="knowledge-cta" id="knowledgeBtn" type="button">
+            <span class="cta-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H9v14H5.5A1.5 1.5 0 0 0 4 18.5v-14ZM16 4.5A1.5 1.5 0 0 0 14.5 3H11v14h3.5A1.5 1.5 0 0 1 16 18.5v-14Z"/></svg></span>
+            <span class="cta-copy"><b>打开原理讲解</b><small id="ctaSub">公式 · 特性 · 实验提示</small></span>
+            <kbd>K</kbd>
+          </button>
+        </div>
+
+        <div class="console-tab-panel" id="designPanel" hidden>
+          <div class="console-head design-head">
+            <div>
+              <span class="panel-kicker">MOTOR DESIGN / 电机参数</span>
+              <h2>设计</h2>
+              <p>按设计目标估算，或直接修改等值电路参数。所有结果均为教学仿真。</p>
+            </div>
+            <div class="run-chip design-chip"><span></span>TUTORIAL</div>
+          </div>
+          <div class="design-mode" id="designMode" role="tablist" aria-label="设计方式">
+            <button type="button" role="tab" data-design-mode="auto" class="is-active" aria-selected="true">自生成</button>
+            <button type="button" role="tab" data-design-mode="manual" aria-selected="false">自行设置</button>
+          </div>
+          <div class="design-body" id="designBody"></div>
+        </div>
+
+        <div class="console-tab-panel" id="reportPanel" hidden>
+          <div class="console-head report-head">
+            <div>
+              <span class="panel-kicker">SIMULATION REPORT / 教学报告</span>
+              <h2>报告</h2>
+              <p>汇总机型、电机参数、运行工况、实时指标与实验记录。不是实验台实测报告。</p>
+            </div>
+            <div class="run-chip report-chip"><span></span>SIM</div>
+          </div>
+          <div class="report-body" id="reportBody"></div>
+          <div class="report-chart-card">
+            <div class="report-chart-head">
+              <span>报告曲线 / CURVE</span>
+              <select id="reportChartSelect" aria-label="选择报告曲线"></select>
+            </div>
+            <div class="report-chart-wrap"><canvas id="reportChart"></canvas></div>
+          </div>
+          <label class="report-conclusion">
+            <span>结论 / CONCLUSION</span>
+            <textarea id="reportConclusion" rows="4" placeholder="写下你从参数和曲线中得到的结论。导出报告时会一并带上。"></textarea>
+          </label>
+          <div class="report-actions">
+            <button type="button" id="reportRefresh">刷新摘要</button>
+            <button type="button" id="reportExportHtml" class="is-primary">导出 HTML</button>
+            <button type="button" id="reportPrint">打印 / PDF</button>
+            <button type="button" id="reportExportCsv">导出 CSV</button>
+          </div>
+          <p class="report-note">导出 HTML 为独立文件，可直接打印为 PDF；CSV 与课程实验的原始数据导出互不影响。所有数值均为教学仿真，不是实验台实测数据。</p>
+        </div>
+      </aside>
+
+      <div class="machine-status" id="machineStatus" aria-live="polite">
+        <span class="machine-status-dot"></span>
+        <b id="machineStatusText">READY</b>
+        <i></i>
+        <span id="machineStatusDetail">等待参数变化</span>
+        <span class="machine-status-meta"><i></i>本地仿真<b>4 Hz</b><em>无告警</em></span>
+      </div>
+
+      <div class="mmf-field-bar" id="mmfFieldBar" hidden>
+        <span class="mmf-kicker">FIELD</span>
+        <label class="mmf-case mmf-poles" hidden>极对数 p
+          <select id="mmfPolePairs" aria-label="同步电机极对数">
+            <option value="1">1（两极）</option>
+            <option value="2">2（四极）</option>
+          </select>
+        </label>
+        <div class="mmf-group" role="group" aria-label="视图">
+          <button type="button" data-mmf-view="phases">分相</button>
+          <button type="button" data-mmf-view="sum">合成</button>
+          <button type="button" data-mmf-view="phases+sum" class="is-active">分相+合成</button>
+          <button type="button" data-mmf-view="fwdBwd">正反转</button>
+        </div>
+        <label class="mmf-case">案例
+          <select id="mmfCaseSelect" aria-label="磁场案例">
+            <option value="balanced">三相对称</option>
+            <option value="phaseA">仅 A 相</option>
+            <option value="phaseB">仅 B 相</option>
+            <option value="phaseC">仅 C 相</option>
+            <option value="openB">缺 B 相</option>
+            <option value="unbalance">不平衡</option>
+            <option value="reverseSeq">反相序</option>
+          </select>
+        </label>
+        <label class="mmf-slow" title="把 50 Hz 放慢到该显示频率，便于肉眼跟踪脉振">慢放
+          <input id="mmfSlowRange" type="range" min="0.1" max="2" step="0.05" value="0.75" />
+          <output id="mmfHzOut">0.75 Hz</output>
+        </label>
+        <button type="button" id="mmfStepBtn" title="电角度 +30°">+30°</button>
+        <button type="button" id="mmfSeqBtn" aria-pressed="false" title="A → B → C → 三相，各约 3 秒">逐相展示</button>
+        <button type="button" id="mmfAxialBtn" aria-pressed="false" title="沿电机轴线看气隙截面">轴向视图</button>
+        <button type="button" id="mmfLegacyBtn" aria-pressed="false" title="旧版光环">旧光环</button>
+        <span class="mmf-legend" aria-label="颜色图例">
+          <span class="mmf-legend-phase"><i style="background:#ff2d2d"></i>A</span>
+          <span class="mmf-legend-phase"><i style="background:#ffd21a"></i>B</span>
+          <span class="mmf-legend-phase"><i style="background:#2f7bff"></i>C</span>
+          <span class="mmf-legend-pole"><i style="background:#e07018"></i>N</span>
+          <span class="mmf-legend-pole"><i style="background:#1a6ad4"></i>S</span>
+          <span class="mmf-legend-sum"><i style="background:#9fb3c8"></i>ΣΦ=0</span>
+        </span>
+      </div>
+
+      <!-- Unified Bottom Spatial Command Dock (hosts sim controls + contextual lens rail) -->
+      <div class="spatial-dock-shell" id="spatialDockShell">
+        <div class="control-dock" role="toolbar" aria-label="仿真控制">
+          <button class="dock-btn dock-primary" id="runBtn" type="button" aria-pressed="true" title="暂停或继续仿真 (Space)">
+            <span class="dock-icon"><svg viewBox="0 0 24 24"><path class="pause-shape" d="M9 6v12M15 6v12"/><path class="play-shape" d="M8 5.7l10 6.3-10 6.3z"/></svg></span>
+            <span class="dock-copy"><b id="runLabel">暂停仿真</b><small>SPACE</small></span>
+            <kbd>SPACE</kbd>
+          </button>
+          <button class="dock-btn" id="fluxBtn" type="button" aria-pressed="true" title="开关三维磁场层 (F)">
+            <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12c3-5 6-5 9 0s6 5 9 0"/><path d="M4 17c3-5 6-5 9 0s6 5 9 0" opacity=".55"/><path d="M4 7c3-5 6-5 9 0s6 5 9 0" opacity=".55"/></svg></span>
+            <span class="dock-copy"><b id="fluxLabel">磁场</b><small>F</small></span>
+            <kbd>F</kbd>
+          </button>
+          <button class="dock-btn" id="explodeBtn" type="button" aria-pressed="false" title="外壳剖解与装配切换 (E)">
+            <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3.5 3.5M14.5 14.5L18 18M18 6l-3.5 3.5M9.5 14.5L6 18"/></svg></span>
+            <span class="dock-copy"><b id="explodeLabel">外壳剖解</b><small>E</small></span>
+            <kbd>E</kbd>
+          </button>
+          <button class="dock-btn dock-icon-only" id="resetBtn" type="button" title="重置相机视角 (R)">
+            <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 7"/><path d="M4 4v6h6"/></svg></span>
+            <span class="dock-copy"><b>重置视角</b><small>R</small></span>
+            <kbd>R</kbd>
+          </button>
+          <span class="dock-sep"></span>
+          <div class="dock-legend" id="dockLegend"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="part-tooltip" id="partTooltip" role="status" aria-hidden="true">
+      <span class="tip-index" id="tipIndex">01</span>
+      <div class="tip-copy">
+        <span class="tip-kicker" id="tipKicker">STATOR CORE</span>
+        <b id="tipName">定子铁心</b>
+        <span class="tip-spec" id="tipSpec">0.5 mm 硅钢叠片</span>
+      </div>
+      <span class="tip-mass" id="tipMass">18.5 KG</span>
+    </div>
+    <svg class="leader-layer" id="leaderLayer" aria-hidden="true">
+      <line id="leaderLine" x1="0" y1="0" x2="0" y2="0"></line>
+      <circle id="leaderDot" cx="0" cy="0" r="3.5"></circle>
+    </svg>
+
+    <div class="info-sheet" id="infoSheet" aria-hidden="true">
+      <div class="info-backdrop" data-info-close></div>
+      <section class="info-window" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+        <header class="info-head">
+          <div class="info-head-copy">
+            <span class="info-kicker" id="infoKicker">MOTORLAB / DETAIL</span>
+            <h2 id="infoTitle">详情</h2>
+            <p class="info-lead" id="infoLead"></p>
+          </div>
+          <button class="info-close" id="infoClose" type="button" aria-label="关闭详情">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>
+          </button>
+        </header>
+        <div class="info-body" id="infoBody"></div>
+        <footer class="info-foot">
+          <span class="info-foot-note">教学样机参数 · 点击部件/实验查看完整说明</span>
+          <div class="info-actions" id="infoActions"></div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="knowledge-overlay" id="knowledgeOverlay" aria-hidden="true">
+      <div class="knowledge-backdrop" data-close-knowledge></div>
+      <section class="knowledge-window" role="dialog" aria-modal="true" aria-labelledby="knowledgeTitle">
+        <header class="knowledge-head">
+          <div class="knowledge-brand">
+            <span class="knowledge-mark">M</span>
+            <div><span class="knowledge-kicker" id="knowledgeKicker">MOTORLAB / THEORY DESK</span><h2 id="knowledgeTitle">原理讲解</h2></div>
+          </div>
+          <div class="knowledge-head-meta" id="knowledgeMeta">THEORY / FORMULA / EXPERIMENT</div>
+          <button class="knowledge-close" id="knowledgeClose" type="button" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>
+          </button>
+        </header>
+        <div class="knowledge-layout">
+          <nav class="knowledge-nav" id="knowledgeNav" aria-label="知识主题"></nav>
+          <div class="knowledge-content" id="knowledgeContent"></div>
+        </div>
+        <footer class="knowledge-foot">
+          <span>教学样机参数 · 数值用于原理演示，不对应具体厂家型号</span>
+          <button class="knowledge-back" id="knowledgeBack" type="button">返回工作台 <kbd>ESC</kbd></button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="boot-screen is-hidden" id="bootScreen">
+      <div class="boot-inner">
+        <div class="boot-mark"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".32"/><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="32" cy="32" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M32 7v8M32 49v8M7 32h8M49 32h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <span class="boot-kicker">MOTORLAB / SPATIAL ELECTRIC MACHINERY LAB</span>
+        <h1>正在载入三维实验台</h1>
+        <div class="boot-bar"><i id="bootProgress"></i></div>
+        <span class="boot-note" id="bootNote">初始化渲染管线 · 载入机型模块 · 校准教学参数</span>
+      </div>
+    </div>
+
+    <div class="error-screen" id="errorScreen" aria-hidden="true">
+      <div class="error-card">
+        <span class="error-mark">!</span>
+        <h2>工作台启动失败</h2>
+        <p id="errorMessage">请确认显卡驱动支持 WebGL2。</p>
+        <button id="errorReload" type="button">重新加载</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- 实验台引擎：首页不加载，点机型/实验后由 home.js 按顺序注入 -->
+  <template id="engineScripts">
+    <script src="vendor/three.min.js"></script>
+    <script src="vendor/OrbitControls.js"></script>
+    <script src="core/utils.js"></script>
+    <script src="core/theme.js"></script>
+    <script src="core/performance.js"></script>
+    <script src="core/materials.js"></script>
+    <script src="core/mmf3phase.js"></script>
+    <script src="core/dc-magnetostatics.js"></script>
+    <script src="core/field-mmf-viz.js"></script>
+    <script src="core/field-panel.js"></script>
+    <script src="core/stage.js"></script>
+    <script src="core/charts.js"></script>
+    <script src="machines/transformer.js"></script>
+    <script src="machines/dc.js"></script>
+    <script src="machines/induction.js"></script>
+    <script src="machines/synchronous.js"></script>
+    <script src="core/experiments.js"></script>
+    <script src="core/course-experiments.js"></script>
+    <script src="core/formula.js"></script>
+    <script src="core/info.js"></script>
+    <script src="core/lab.js"></script>
+    <script src="core/workbench.js"></script>
+    <script src="core/design-report.js"></script>
+    <script src="core/ui-shell.js"></script>
+    <script src="app.js"></script>
+    <script src="vendor/driver/driver.js.iife.js"></script>
+    <script src="core/guide-steps.js"></script>
+    <script src="core/ui-calm.js"></script>
+    <script src="core/guide-pet.js"></script>
+    <script src="core/guide.js"></script>
+  </template>
+  <script>window.__MOTORLAB_ZHENG_HOME__ = true;</script>
+  <script src="home.js"></script>
+  <script src="features/ui/home/home.js?v=12"></script>
+</body>
+</html>

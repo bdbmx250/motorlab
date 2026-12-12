@@ -1038,3 +1038,10 @@ html[data-theme="dark"] #bootScreen .boot-note { color: rgba(238,242,242,.42); }
 #mhHistory,
 #mhAbilities { scroll-margin-top: 92px; }
 html { scroll-padding-top: 92px; }
+
+/* ===== 2026-12-13 integration: static atmosphere for smoother first paint ===== */
+/* 保留视觉，但停掉首屏常驻的极光/网格/光环/呼吸动画，避免持续重绘。 */
+.ml-hero-aurora,
+.ml-hero-grid,
+.ml-hero-ring,
+.ml-hero-pool { animation: none !important; }

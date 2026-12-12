@@ -200,7 +200,7 @@
     dom.homeView.hidden = false;
     document.body.classList.remove('machine-open');
     updateTitlebar('home');
-    if (lastId && global.MotorLabHome && global.MotorLabHome.focusMachine) {
+    if (!global.__MOTORLAB_ZHENG_HOME__ && lastId && global.MotorLabHome && global.MotorLabHome.focusMachine) {
       global.MotorLabHome.focusMachine(lastId);
     }
   }

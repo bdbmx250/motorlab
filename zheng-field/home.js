@@ -25,38 +25,37 @@
     showBoot();
     var tpl = document.getElementById('engineScripts');
     var nodes = tpl ? $all('script', tpl.content) : [];
-    var pending = 0;
-    var failed = false;
-    function fail(src) {
-      if (failed) return;
-      failed = true;
-      engine.loading = false;
-      var msg = $('#errorMessage');
-      if (msg) msg.textContent = '实验台脚本加载失败：' + src;
-      var err = $('#errorScreen');
-      if (err) { err.classList.add('is-visible'); err.setAttribute('aria-hidden', 'false'); }
-      var boot = $('#bootScreen');
-      if (boot) boot.classList.add('is-hidden');
-    }
-    function finish() {
-      if (failed) return;
-      if (--pending === 0) { engine.loading = false; engine.loaded = true; }
-    }
-    nodes.forEach(function (node) {
+    var i = 0;
+    function next() {
+      if (i >= nodes.length) {
+        engine.loading = false;
+        engine.loaded = true;
+        return;
+      }
+      var node = nodes[i++];
       var el = document.createElement('script');
       var src = node.getAttribute('src');
       if (src) {
-        pending += 1;
         el.src = src;
         el.async = false;
-        el.onload = finish;
-        el.onerror = function () { fail(src); };
+        el.onload = next;
+        el.onerror = function () {
+          engine.loading = false;
+          var msg = $('#errorMessage');
+          if (msg) msg.textContent = '实验台脚本加载失败：' + src;
+          var err = $('#errorScreen');
+          if (err) { err.classList.add('is-visible'); err.setAttribute('aria-hidden', 'false'); }
+          var boot = $('#bootScreen');
+          if (boot) boot.classList.add('is-hidden');
+        };
+        document.body.appendChild(el);
       } else {
         el.text = node.textContent;
+        document.body.appendChild(el);
+        next();
       }
-      document.body.appendChild(el);
-    });
-    if (pending === 0) { engine.loading = false; engine.loaded = true; }
+    }
+    next();
   }
 
   /* 引擎加载前由这里处理路由；引擎加载后 app.js 接管 hashchange。 */

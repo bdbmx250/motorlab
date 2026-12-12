@@ -1029,13 +1029,3 @@ html[data-theme="dark"] #bootScreen .boot-bar i { background: #d9a05a; }
   font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em;
 }
 html[data-theme="dark"] #bootScreen .boot-note { color: rgba(238,242,242,.42); }
-
-
-/* clean integration: fixed titlebar anchor offset */
-#mlHero,
-#mhStructure,
-#mhCatalog,
-#mhMachines,
-#mhHistory,
-#mhAbilities { scroll-margin-top: 92px; }
-html { scroll-padding-top: 92px; }

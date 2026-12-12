@@ -683,9 +683,6 @@
 
   /* ---------------- 封面收缩编排 ---------------- */
   function initShrink() {
-    /* 2026-12-13: 关掉“滚一下就把首屏收成一张空卡片”的交互。
-       它会看起来像页面坏了，而且第一次滚轮会被拦截。保留首屏，直接正常滚动。 */
-    if (true) return;
     var pin = document.querySelector('.ml-hero-pin');
     if (!pin || !hero) return;
     var title = hero.querySelector('.ml-hero-title');

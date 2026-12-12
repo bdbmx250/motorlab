@@ -1,0 +1,1477 @@
+/* ==========================================================================
+   MotorLab Challenge Cup 3D Spatial Presentation
+   APPLE KEYNOTE MINIMALIST BIG-TYPE EDITION
+   - Pure Cupertino Obsidian (#000000) & Studio Porcelain (#f5f5f7) Dual Mode
+   - Monumental Tight-Tracked Display Typography + Sculptural Hero Numerals
+   - Zero AI Card Bloat · Extreme Breathing Space · Real 3D Motor Spotlight
+   - Full Parity Across Live WebGL, Standalone Static HTML & 16:9 PDF Print
+   ========================================================================== */
+
+:root {
+  --ak-bg: #000000;
+  --ak-surface: #0b0b0d;
+  --ak-card: rgba(255, 255, 255, 0.055);
+  --ak-card-hi: rgba(255, 255, 255, 0.11);
+  --ak-glass: rgba(24, 24, 27, 0.72);
+  --ak-glass-strong: rgba(18, 18, 21, 0.90);
+
+  --ak-ink: #f5f5f7;
+  --ak-ink-2: #a1a1a6;
+  --ak-dim: #6e6e73;
+  --ak-hair: rgba(255, 255, 255, 0.12);
+  --ak-hair-soft: rgba(255, 255, 255, 0.07);
+
+  --ak-blue: #2997ff;
+  --ak-copper: #e59c54;
+  --ak-rose: #ff453a;
+
+  --ak-pill-bg: #f5f5f7;
+  --ak-pill-ink: #000000;
+  --ak-seg-bg: rgba(255, 255, 255, 0.08);
+  --ak-seg-active: rgba(255, 255, 255, 0.18);
+
+  --ak-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ak-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --ak-serif: "Cambria Math", "STIX Two Math", "New York", "Georgia", serif;
+  --ak-mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+}
+
+/* Optional Studio White Keynote Mode (Toggle with T) */
+html[data-theme="light"],
+body[data-theme="light"] {
+  --ak-bg: #f5f5f7;
+  --ak-surface: #ffffff;
+  --ak-card: rgba(0, 0, 0, 0.04);
+  --ak-card-hi: rgba(0, 0, 0, 0.08);
+  --ak-glass: rgba(255, 255, 255, 0.78);
+  --ak-glass-strong: rgba(255, 255, 255, 0.94);
+
+  --ak-ink: #1d1d1f;
+  --ak-ink-2: #515154;
+  --ak-dim: #86868b;
+  --ak-hair: rgba(0, 0, 0, 0.11);
+  --ak-hair-soft: rgba(0, 0, 0, 0.06);
+
+  --ak-blue: #0066cc;
+  --ak-copper: #bf671c;
+  --ak-rose: #d70015;
+
+  --ak-pill-bg: #1d1d1f;
+  --ak-pill-ink: #ffffff;
+  --ak-seg-bg: rgba(0, 0, 0, 0.06);
+  --ak-seg-active: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: clip;
+  background: var(--ak-bg);
+  color: var(--ak-ink);
+  font-family: var(--ak-font);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  transition: background-color 0.45s var(--ak-ease), color 0.45s var(--ak-ease);
+}
+button, input, a { font: inherit; color: inherit; }
+button { border: 0; background: transparent; padding: 0; cursor: pointer; }
+a { text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ak-blue);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   FULL-BLEED APPLE INFINITY STUDIO STAGE
+   ========================================================================== */
+.ak-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--ak-bg);
+  overflow: clip;
+  transition: background-color 0.45s var(--ak-ease);
+}
+#deckCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#deckCanvas:active { cursor: grabbing; }
+
+/* Soft Studio Back-Halo behind the active 3D motor (Moves to match motor side!) */
+.ak-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 52% at 68% 48%, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 74%);
+  transition: background 0.7s var(--ak-ease), opacity 0.45s ease;
+}
+body[data-act="4"] .ak-spotlight,
+body[data-act="5"] .ak-spotlight,
+body[data-act="6"] .ak-spotlight,
+body[data-act="7"] .ak-spotlight,
+[data-act="4"] > .ak-spotlight,
+[data-act="5"] > .ak-spotlight,
+[data-act="6"] > .ak-spotlight,
+[data-act="7"] > .ak-spotlight {
+  background: radial-gradient(ellipse 46% 52% at 28% 48%, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 74%);
+}
+body[data-act="8"] .ak-spotlight,
+[data-act="8"] > .ak-spotlight {
+  background: radial-gradient(ellipse 52% 44% at 50% 34%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 74%);
+}
+body[data-theme="light"] .ak-spotlight { opacity: 0; }
+
+/* Directional Readability Scrim — Pure Soft Fade, Zero Hard Edges */
+.ak-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.56) 28%, rgba(0, 0, 0, 0.12) 48%, transparent 64%);
+  transition: background 0.65s var(--ak-ease);
+}
+body[data-act="4"] .ak-scrim,
+body[data-act="5"] .ak-scrim,
+body[data-act="6"] .ak-scrim,
+body[data-act="7"] .ak-scrim,
+[data-act="4"] > .ak-scrim,
+[data-act="5"] > .ak-scrim,
+[data-act="6"] > .ak-scrim,
+[data-act="7"] > .ak-scrim {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.64) 32%, rgba(0, 0, 0, 0.16) 52%, transparent 68%);
+}
+body[data-act="8"] .ak-scrim,
+[data-act="8"] > .ak-scrim {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.56) 18%, transparent 36%);
+}
+
+/* Light Studio Scrim */
+body[data-theme="light"] .ak-scrim {
+  background: linear-gradient(90deg, rgba(245, 245, 247, 0.90) 0%, rgba(245, 245, 247, 0.56) 28%, rgba(245, 245, 247, 0.08) 48%, transparent 64%);
+}
+body[data-theme="light"][data-act="4"] .ak-scrim,
+body[data-theme="light"][data-act="5"] .ak-scrim,
+body[data-theme="light"][data-act="6"] .ak-scrim,
+body[data-theme="light"][data-act="7"] .ak-scrim {
+  background: linear-gradient(270deg, rgba(245, 245, 247, 0.92) 0%, rgba(245, 245, 247, 0.64) 32%, rgba(245, 245, 247, 0.10) 52%, transparent 68%);
+}
+body[data-theme="light"][data-act="8"] .ak-scrim {
+  background: linear-gradient(0deg, rgba(245, 245, 247, 0.95) 0%, rgba(245, 245, 247, 0.62) 22%, rgba(245, 245, 247, 0.08) 40%, transparent 56%);
+}
+
+/* Soft Black/White Iris Shutter on Machine Swap */
+.ak-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: var(--ak-bg);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.ak-shutter.is-flash { opacity: 0.72; }
+
+/* ==========================================================================
+   MINIMALIST APPLE HARDWARE TEARDOWN CALLOUTS (Act 04)
+   Ultra-clean 1px hairline + tiny solid dot + crisp bare sans label
+   ========================================================================== */
+.ak-callout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ak-ease);
+}
+.ak-callout-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ak-ease);
+}
+body[data-act="3"]:not(.is-act4-assembled) .ak-callout-svg,
+body[data-act="3"]:not(.is-act4-assembled) .ak-callout-pins {
+  opacity: 1;
+}
+.ak-c-line {
+  stroke: rgba(245, 245, 247, 0.48);
+  stroke-width: 1;
+  fill: none;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+.ak-c-ring {
+  fill: none;
+  stroke: rgba(245, 245, 247, 0.34);
+  stroke-width: 1;
+}
+.ak-c-dot {
+  fill: #f5f5f7;
+}
+.ak-c-line.is-focus { stroke: var(--ak-copper); stroke-width: 1.5; }
+.ak-c-dot.is-focus { fill: var(--ak-copper); }
+.ak-c-ring.is-focus { stroke: var(--ak-copper); }
+.ak-c-line.is-dim { stroke: rgba(245, 245, 247, 0.14); }
+.ak-c-dot.is-dim { fill: rgba(245, 245, 247, 0.25); }
+.ak-c-ring.is-dim { stroke: rgba(245, 245, 247, 0.10); }
+
+body[data-theme="light"] .ak-c-line { stroke: rgba(29, 29, 31, 0.42); }
+body[data-theme="light"] .ak-c-ring { stroke: rgba(29, 29, 31, 0.28); }
+body[data-theme="light"] .ak-c-dot { fill: #1d1d1f; }
+
+.ak-pin {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(14, 14, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(1.4);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.24s ease, background 0.24s ease, opacity 0.24s ease, transform 0.24s var(--ak-ease);
+}
+.ak-pin b {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ak-ink);
+  line-height: 1.2;
+}
+.ak-pin.is-focus {
+  border-color: var(--ak-copper);
+  background: rgba(22, 18, 14, 0.88);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+.ak-pin.is-focus b { color: #f6c28b; }
+.ak-pin.is-dim { opacity: 0.34; }
+body[data-theme="light"] .ak-pin {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+body[data-theme="light"] .ak-pin.is-focus {
+  border-color: var(--ak-copper);
+  background: #ffffff;
+}
+body[data-theme="light"] .ak-pin.is-focus b { color: var(--ak-copper); }
+
+/* ==========================================================================
+   WHISPER-QUIET TOP BAR (Zero Box Clutter)
+   ========================================================================== */
+.ak-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  padding: 0 42px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.ak-tb-left,
+.ak-tb-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+.ak-wordmark {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ak-ink);
+  opacity: 0.88;
+}
+.ak-tb-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--ak-hair);
+}
+.ak-chapter {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ak-dim);
+  letter-spacing: 0.01em;
+}
+.ak-tb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ak-dim);
+  padding: 6px 2px;
+  transition: color 0.2s ease;
+}
+.ak-tb-link:hover { color: var(--ak-ink); }
+.ak-tb-link.is-blue { color: var(--ak-blue); font-weight: 500; }
+.ak-tb-link.is-blue:hover { opacity: 0.82; }
+
+.ak-timer {
+  font-family: var(--ak-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.ak-timer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ak-dim);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.ak-timer.is-running { color: var(--ak-ink-2); }
+.ak-timer.is-running .ak-timer-dot { background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, 0.55); }
+.ak-timer.is-overtime { color: var(--ak-rose); }
+.ak-timer.is-overtime .ak-timer-dot { background: var(--ak-rose); box-shadow: 0 0 8px rgba(255, 69, 58, 0.6); }
+
+.ak-tb-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ak-dim);
+  transition: color 0.2s ease;
+}
+.ak-tb-icon:hover { color: var(--ak-ink); }
+.ak-tb-icon svg { width: 15px; height: 15px; }
+
+/* ==========================================================================
+   SLIDE SYSTEM & APPLE MAGIC-MOVE STAGGER CHOREOGRAPHY
+   ========================================================================== */
+.ak-slides {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: clip;
+  pointer-events: none;
+}
+.ak-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ak-ease), visibility 0s linear 0.42s;
+}
+.ak-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.55s var(--ak-ease), visibility 0s linear 0s;
+}
+.ak-inner {
+  width: 100%;
+  height: 100%;
+  padding: 68px 68px 72px;
+  display: flex;
+  align-items: center;
+}
+.ak-left-hero { justify-content: flex-start; }
+.ak-right-hero { justify-content: flex-end; }
+.ak-right-wide { justify-content: flex-end; }
+.ak-closing {
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 80px;
+}
+
+.ak-col {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+}
+.ak-col-cover { width: min(560px, 44vw); }
+.ak-col-manifesto { width: min(560px, 44vw); }
+.ak-col-family { width: min(490px, 39vw); }
+.ak-col-teardown { width: min(460px, 37vw); }
+.ak-col-scope { width: min(560px, 43vw); }
+.ak-col-fvm { width: min(540px, 42vw); }
+.ak-col-telemetry { width: min(560px, 43vw); }
+.ak-col-numbers { width: min(640px, 48vw); }
+
+/* Apple Keynote Graceful Rise + Micro-De-blur Reveal */
+.ak-st-1, .ak-st-2, .ak-st-3, .ak-st-4 {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.62s var(--ak-ease),
+    transform 0.72s var(--ak-ease),
+    filter 0.62s var(--ak-ease);
+}
+.ak-slide.is-active .ak-st-1 { opacity: 1; transform: none; filter: blur(0); transition-delay: 0.05s; }
+.ak-slide.is-active .ak-st-2 { opacity: 1; transform: none; filter: blur(0); transition-delay: 0.13s; }
+.ak-slide.is-active .ak-st-3 { opacity: 1; transform: none; filter: blur(0); transition-delay: 0.21s; }
+.ak-slide.is-active .ak-st-4 { opacity: 1; transform: none; filter: blur(0); transition-delay: 0.29s; }
+
+/* ==========================================================================
+   APPLE KEYNOTE MONUMENTAL TYPOGRAPHY SYSTEM
+   ========================================================================== */
+.ak-kicker {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ak-dim);
+}
+.ak-tone-dim { color: var(--ak-dim); }
+.ak-tone-hi { color: var(--ak-ink); }
+.is-copper { color: var(--ak-copper) !important; }
+
+/* ACT 01 Monumental Display Title */
+.ak-display {
+  margin: 0;
+  font-size: clamp(58px, 6.4vw, 94px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  display: flex;
+  flex-direction: column;
+}
+.ak-subtitle {
+  margin: 26px 0 0;
+  font-size: clamp(19px, 1.55vw, 23px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--ak-ink-2);
+}
+
+/* Section Big Titles */
+.ak-title {
+  margin: 0;
+  font-size: clamp(44px, 4.6vw, 68px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--ak-ink);
+}
+.ak-title-md {
+  margin: 0;
+  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+  color: var(--ak-ink);
+}
+.ak-title-sm {
+  margin: 8px 0 0;
+  font-size: clamp(26px, 2.3vw, 34px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ak-ink);
+}
+
+/* Apple Silicon Sculptural Giant Numbers */
+.ak-mega-stat {
+  line-height: 0.94;
+}
+.ak-mega-stat strong {
+  font-size: clamp(76px, 8.2vw, 124px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-ink);
+}
+.ak-plus {
+  font-size: 0.56em;
+  font-weight: 500;
+  color: var(--ak-copper);
+  vertical-align: 0.28em;
+  margin-left: 2px;
+}
+.ak-unit {
+  font-size: 0.44em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ak-ink-2);
+  margin-left: 6px;
+}
+.ak-unit-sm {
+  font-size: 0.42em;
+  font-weight: 600;
+  color: var(--ak-ink-2);
+  margin-left: 4px;
+}
+
+/* ==========================================================================
+   ACT 01: COVER HERO STATS (Open Bare Typography, Zero Boxes)
+   ========================================================================== */
+.ak-hero-stats {
+  margin: 52px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--ak-hair-soft);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.ak-hs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ak-hs dd {
+  margin: 0;
+  font-size: clamp(32px, 2.8vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-ink);
+}
+.ak-hs dd small {
+  font-size: 0.48em;
+  font-weight: 600;
+  color: var(--ak-ink-2);
+  margin-left: 2px;
+}
+.ak-hs dt {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ak-dim);
+  white-space: nowrap;
+}
+
+/* Cover Team & Advisor Credits (Whisper-Quiet Apple Colophon) */
+.ak-credits {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ak-hair-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ak-credit-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ak-credit-label {
+  flex: 0 0 auto;
+  color: var(--ak-dim);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.ak-credit-names {
+  color: var(--ak-ink-2);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   ACT 02: THREE-HAMMER MANIFESTO
+   ========================================================================== */
+.ak-hammers {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 8px;
+}
+.ak-hammer h2 {
+  margin: 0;
+  font-size: clamp(36px, 3.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--ak-dim);
+}
+.ak-hammer p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ak-ink-2);
+}
+.ak-punchline {
+  margin: 44px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--ak-hair-soft);
+  font-size: clamp(19px, 1.55vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ak-ink);
+}
+
+/* ==========================================================================
+   ACT 03: PRODUCT FAMILY LIVE SWITCHER
+   ========================================================================== */
+.ak-family-list {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+}
+.ak-fam-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ak-hair-soft);
+  text-align: left;
+  transition: opacity 0.25s ease, transform 0.25s var(--ak-ease);
+}
+.ak-fam-item:first-child { border-top: 1px solid var(--ak-hair-soft); }
+.ak-fam-name {
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ak-dim);
+  transition: color 0.25s ease, transform 0.25s var(--ak-ease);
+}
+.ak-fam-tag {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ak-dim);
+  opacity: 0.72;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+.ak-fam-item:hover .ak-fam-name { color: var(--ak-ink-2); }
+.ak-fam-item.is-active .ak-fam-name {
+  color: var(--ak-ink);
+  transform: translateX(6px);
+}
+.ak-fam-item.is-active .ak-fam-tag {
+  color: var(--ak-copper);
+  opacity: 1;
+}
+
+.ak-fam-spotlight {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ak-fam-eq {
+  font-family: var(--ak-serif);
+  font-size: clamp(26px, 2.3vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ak-ink);
+}
+.ak-fam-eq sub { font-size: 0.58em; }
+.ak-fam-spec {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ak-ink-2);
+}
+
+/* ==========================================================================
+   ACT 04: EXPLODED TEARDOWN
+   ========================================================================== */
+.ak-clean-points {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ak-clean-points li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ak-clean-points b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ak-ink);
+}
+.ak-clean-points span {
+  font-size: 14px;
+  color: var(--ak-ink-2);
+}
+
+.ak-part-focus {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.ak-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ak-ink-2);
+  background: var(--ak-card);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ak-chip:hover { background: var(--ak-card-hi); color: var(--ak-ink); }
+.ak-chip.is-active {
+  background: var(--ak-pill-bg);
+  color: var(--ak-pill-ink);
+}
+
+.ak-action-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Authentic Apple Pill Buttons */
+.ak-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--ak-pill-bg);
+  color: var(--ak-pill-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.22s var(--ak-ease), opacity 0.22s ease;
+}
+.ak-pill-primary:hover { transform: scale(1.025); opacity: 0.92; }
+.ak-pill-primary svg { width: 16px; height: 16px; }
+
+.ak-pill-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--ak-card);
+  border: 1px solid var(--ak-hair);
+  color: var(--ak-ink);
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(20px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ak-ease);
+}
+.ak-pill-glass:hover {
+  background: var(--ak-card-hi);
+  border-color: var(--ak-ink-2);
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   ACT 05: LIVE 2D OSCILLOSCOPE + APPLE SEGMENTED CONTROL
+   ========================================================================== */
+.ak-display-card {
+  margin-top: 26px;
+  border-radius: 22px;
+  background: #090b0f;
+  border: 1px solid var(--ak-hair);
+  padding: 12px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+body[data-theme="light"] .ak-display-card {
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.14);
+}
+.ak-scope-bay {
+  position: relative;
+  width: 100%;
+  height: 310px;
+}
+.ak-scope-bay .field-panel {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: block !important;
+}
+.ak-scope-bay .field-panel canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.ak-scope-bay .field-panel-mode {
+  position: absolute;
+  top: auto;
+  bottom: 8px;
+  right: 10px;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(14, 16, 20, 0.88);
+  color: #f5f5f7;
+  font-size: 11px;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+}
+.ak-scope-bay .field-panel-mode:hover {
+  border-color: var(--ak-blue);
+  color: #ffffff;
+}
+.ak-print-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Authentic Apple Segmented Control */
+.ak-segmented {
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ak-seg-bg);
+  border: 1px solid var(--ak-hair-soft);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  backdrop-filter: blur(16px);
+}
+.ak-seg-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ak-seg {
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ak-ink-2);
+  text-align: center;
+  white-space: nowrap;
+  transition: background 0.24s var(--ak-ease), color 0.24s ease, box-shadow 0.24s ease;
+}
+.ak-seg:hover { color: var(--ak-ink); }
+.ak-seg.is-active {
+  background: var(--ak-seg-active);
+  color: var(--ak-ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+body[data-theme="light"] .ak-seg.is-active {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+/* ==========================================================================
+   ACT 06: 2D POLAR FVM SOLVER (Apple Silicon Stat + Sculptural PDE)
+   ========================================================================== */
+.ak-eq-hero {
+  margin-top: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ak-hair-soft);
+  border-bottom: 1px solid var(--ak-hair-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ak-eq-math {
+  font-family: var(--ak-serif);
+  font-size: clamp(28px, 2.7vw, 40px);
+  letter-spacing: 0.02em;
+  color: var(--ak-ink);
+  line-height: 1.15;
+}
+.ak-eq-math sub { font-size: 0.58em; }
+.ak-eq-facts {
+  font-family: var(--ak-mono);
+  font-size: 13px;
+  color: var(--ak-dim);
+  letter-spacing: 0.01em;
+}
+
+.ak-neutral-hero {
+  margin-top: 26px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ak-nh-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ak-ink-2);
+}
+.ak-nh-value {
+  font-size: clamp(42px, 4vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ak-copper);
+}
+
+/* ==========================================================================
+   ACT 07: LIVE TELEMETRY TRIO + MACOS SLIDER + SQUIRCLE CHART + CAUSAL STRIP
+   ========================================================================== */
+.ak-live-trio {
+  margin: 22px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ak-live-trio div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ak-live-trio dt {
+  font-size: 13px;
+  color: var(--ak-dim);
+}
+.ak-live-trio dd {
+  margin: 0;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-ink);
+}
+
+/* macOS Precision Slider */
+.ak-slider-block {
+  margin-top: 20px;
+}
+.ak-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ak-slider-head label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ak-ink-2);
+}
+.ak-slider-head strong {
+  font-family: var(--ak-mono);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-ink);
+}
+.ak-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ak-hair);
+  outline: none;
+  cursor: pointer;
+}
+.ak-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.16s var(--ak-ease);
+}
+.ak-range::-webkit-slider-thumb:hover { transform: scale(1.14); }
+.ak-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.ak-slider-ticks {
+  margin-top: 7px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ak-dim);
+}
+
+/* Squircle Live Chart Container */
+.ak-chart-card {
+  margin-top: 18px;
+  border-radius: 20px;
+  background: var(--ak-surface);
+  border: 1px solid var(--ak-hair);
+  padding: 12px 14px 10px;
+}
+.ak-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ak-chart-head > span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ak-dim);
+}
+.ak-mini-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--ak-seg-bg);
+  gap: 2px;
+}
+.ak-mini-seg button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ak-ink-2);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ak-mini-seg button.is-active {
+  background: var(--ak-seg-active);
+  color: var(--ak-ink);
+}
+.ak-chart-wrap {
+  width: 100%;
+  height: 162px;
+}
+.ak-chart-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 4-Stage Inline Causal Formula Strip (Guaranteed Zero Overlap) */
+.ak-causal-strip {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ak-hair-soft);
+}
+.ak-cs-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ak-cs-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.ak-cs-top span {
+  color: var(--ak-dim);
+  white-space: nowrap;
+}
+.ak-cs-top em {
+  font-family: var(--ak-serif);
+  font-style: normal;
+  color: var(--ak-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ak-cs-val {
+  font-family: var(--ak-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   ACT 08: APPLE GIANT-NUMBER 2x2 OPEN GRID (Zero Card Clutter!)
+   ========================================================================== */
+.ak-num-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 44px;
+}
+.ak-num-item {
+  display: flex;
+  flex-direction: column;
+}
+.ak-num-item strong {
+  font-size: clamp(56px, 5.8vw, 84px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-ink);
+}
+.ak-num-item h3 {
+  margin: 12px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ak-ink);
+}
+.ak-num-item p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ak-ink-2);
+}
+
+/* ==========================================================================
+   ACT 09: HERO CENTERED CLOSING FINALE
+   ========================================================================== */
+.ak-closing-wrap {
+  pointer-events: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 960px;
+}
+.ak-closing-title {
+  margin: 0;
+  font-size: clamp(46px, 5.2vw, 76px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: var(--ak-ink);
+}
+.ak-closing-sub {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ak-ink-2);
+}
+.ak-closing-credits {
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ak-dim);
+  letter-spacing: 0.01em;
+}
+.ak-cc-sep {
+  opacity: 0.45;
+}
+.ak-closing-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   MINIMALIST CENTERED APPLE PAGINATION PILL
+   ========================================================================== */
+.ak-pager {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ak-glass);
+  border: 1px solid var(--ak-hair-soft);
+  backdrop-filter: blur(20px) saturate(1.5);
+}
+.ak-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ak-dim);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.ak-arrow:hover {
+  color: var(--ak-ink);
+  background: var(--ak-card-hi);
+}
+.ak-arrow svg { width: 14px; height: 14px; }
+
+.ak-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ak-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ak-dim);
+  opacity: 0.45;
+  transition: width 0.34s var(--ak-ease), background 0.25s ease, opacity 0.25s ease;
+}
+.ak-dot:hover { opacity: 0.85; }
+.ak-dot.is-active {
+  width: 24px;
+  background: var(--ak-ink);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SPEAKER NOTES DRAWER & MODALS (Frosted Apple Sheets)
+   ========================================================================== */
+.ak-notes {
+  position: fixed;
+  right: 36px;
+  bottom: 76px;
+  width: min(440px, calc(100vw - 48px));
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: var(--ak-glass-strong);
+  border: 1px solid var(--ak-hair);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  z-index: 45;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ak-ease), transform 0.28s var(--ak-ease);
+}
+.ak-notes.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ak-notes-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ak-notes-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ak-dim);
+  margin-bottom: 3px;
+}
+.ak-notes-head strong {
+  font-family: var(--ak-mono);
+  font-size: 14px;
+  color: var(--ak-copper);
+}
+.ak-notes-body {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ak-ink-2);
+  white-space: pre-line;
+}
+.ak-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ak-card);
+  color: var(--ak-ink-2);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ak-close-btn:hover { background: var(--ak-card-hi); color: var(--ak-ink); }
+
+.ak-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ak-ease), visibility 0s linear 0.28s;
+}
+.ak-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s var(--ak-ease), visibility 0s;
+}
+.ak-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(18px);
+}
+.ak-modal-card {
+  position: relative;
+  z-index: 2;
+  border-radius: 26px;
+  background: var(--ak-glass-strong);
+  border: 1px solid var(--ak-hair);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.56);
+  padding: 28px 32px;
+  transform: scale(0.96);
+  transition: transform 0.32s var(--ak-ease);
+}
+.ak-modal.is-open .ak-modal-card { transform: scale(1); }
+.ak-overview-card { width: min(860px, 90vw); }
+.ak-backup-card { width: min(560px, 90vw); }
+
+.ak-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.ak-modal-head h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ak-ink);
+}
+
+.ak-ov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ak-ov-item {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--ak-card);
+  border: 1px solid transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ak-ease);
+}
+.ak-ov-item:hover {
+  background: var(--ak-card-hi);
+  transform: translateY(-2px);
+}
+.ak-ov-item.is-active {
+  border-color: var(--ak-blue);
+  background: rgba(41, 151, 255, 0.12);
+}
+.ak-ov-item span { font-size: 12px; color: var(--ak-dim); }
+.ak-ov-item b { font-size: 15px; font-weight: 600; color: var(--ak-ink); letter-spacing: -0.015em; }
+.ak-ov-item small { font-family: var(--ak-mono); font-size: 11px; color: var(--ak-dim); }
+
+.ak-backup-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ak-ink-2);
+}
+.ak-bp-wrap {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ak-bp-wrap[hidden] { display: none; }
+.ak-bp-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ak-hair);
+  overflow: hidden;
+}
+.ak-bp-track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ak-blue);
+  transition: width 0.1s linear;
+}
+.ak-bp-wrap span { font-size: 12px; color: var(--ak-ink-2); }
+.ak-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ak-backup-tip {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: var(--ak-dim);
+}
+
+/* ==========================================================================
+   PRINT / 16:9 STATIC PDF EXPORT
+   ========================================================================== */
+.ak-print-deck { display: none; }
+@page { size: 16in 9in; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { width: auto; height: auto; overflow: visible !important; background: var(--ak-bg) !important; }
+  .ak-stage, .ak-topbar, .ak-slides, .ak-pager, .ak-notes, .ak-modal { display: none !important; }
+  .ak-print-deck { display: block !important; }
+  .ak-print-page {
+    position: relative;
+    width: 16in;
+    height: 9in;
+    overflow: hidden;
+    background: var(--ak-bg);
+    page-break-after: always;
+    break-after: page;
+  }
+  .ak-print-page:last-child { page-break-after: auto; break-after: auto; }
+  .ak-print-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ak-print-page .ak-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .ak-print-page .ak-st-1,
+  .ak-print-page .ak-st-2,
+  .ak-print-page .ak-st-3,
+  .ak-print-page .ak-st-4 {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .ak-print-page .ak-action-row,
+  .ak-print-page .ak-part-focus,
+  .ak-print-page .ak-segmented,
+  .ak-print-page #closingBackupBtn { display: none !important; }
+}
+
+@media (max-width: 1220px) {
+  .ak-inner { padding: 64px 40px 68px; }
+  .ak-topbar { padding: 0 28px; }
+  .ak-scope-bay { height: 260px; }
+}

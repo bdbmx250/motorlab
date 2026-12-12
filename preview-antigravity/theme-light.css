@@ -1,0 +1,95 @@
+/* ==========================================================================
+   MotorLab Spatial Studio — Architectural Daylight Theme (Light)
+   Calibrated alabaster studio, luminous frosted glass, brushed winding copper
+   ========================================================================== */
+
+html[data-theme="light"] {
+  --bg: #f3f5f7;
+  --stage-bg: radial-gradient(ellipse 84% 72% at 50% 42%, #fbfcfd 0%, #eef2f5 58%, #e4eaef 100%);
+  --glass: rgba(255, 255, 255, 0.84);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --glass-soft: rgba(17, 28, 38, 0.036);
+  --bg-inset: rgba(238, 243, 247, 0.78);
+  --ink: #111c26;
+  --ink-soft: #2e4050;
+  --muted: #5c7081;
+  --muted-dim: #7f92a3;
+  --line: rgba(17, 28, 38, 0.09);
+  --line-strong: rgba(17, 28, 38, 0.17);
+
+  --copper: #b86c29;
+  --copper-hi: #9f5b1f;
+  --copper-soft: rgba(184, 108, 41, 0.11);
+  --copper-line: rgba(184, 108, 41, 0.42);
+  --copper-ink: #ffffff;
+
+  --cyan: #1c7080;
+  --cyan-deep: #155663;
+  --mint: #1f7a5c;
+  --amber: #b86c29;
+  --rose: #ba4752;
+  --violet: #625596;
+
+  --shadow: 0 20px 50px rgba(15, 28, 42, 0.11), 0 1px 4px rgba(15, 28, 42, 0.05);
+  --shadow-pill: 0 10px 28px rgba(15, 28, 42, 0.085), 0 1px 2px rgba(15, 28, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --shadow-sm: 0 3px 12px rgba(15, 28, 42, 0.06);
+}
+
+html[data-theme="light"] .scene-wash {
+  background: radial-gradient(circle at 50% 42%, transparent 52%, rgba(180, 194, 206, 0.24) 100%);
+  opacity: 0.45;
+}
+html[data-theme="light"] .vignette {
+  box-shadow: inset 0 0 100px rgba(160, 178, 192, 0.22);
+  opacity: 0.4;
+}
+
+/* Crisp elevated sliding pill on light frosted glass */
+html[data-theme="light"] .tab-slider {
+  background: #ffffff;
+  border-color: rgba(17, 28, 38, 0.09);
+  box-shadow: 0 2px 8px rgba(15, 28, 42, 0.09);
+}
+
+html[data-theme="light"] .left-nav button.is-active {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(15, 28, 42, 0.08);
+}
+
+html[data-theme="light"] .part-row:hover {
+  background: rgba(17, 28, 38, 0.055);
+}
+
+html[data-theme="light"] .mmf-group button:hover,
+html[data-theme="light"] #mmfStepBtn:hover,
+html[data-theme="light"] #mmfSeqBtn:hover,
+html[data-theme="light"] #mmfAxialBtn:hover,
+html[data-theme="light"] #mmfLegacyBtn:hover {
+  background: rgba(17, 28, 38, 0.06);
+}
+
+/* Light-mode frosted switch veil & boot screen */
+html[data-theme="light"] .scene-veil {
+  background: rgba(243, 245, 247, 0.62);
+}
+html[data-theme="light"] .boot-screen {
+  background: radial-gradient(circle at 50% 44%, #ffffff, #e9eef3 72%);
+}
+html[data-theme="light"] .info-backdrop,
+html[data-theme="light"] .knowledge-backdrop {
+  background: rgba(20, 32, 44, 0.34);
+}
+html[data-theme="light"] .error-screen {
+  background: rgba(240, 244, 248, 0.9);
+}
+
+/* Keep 2D Field Oscilloscope dark optical screen in light theme for high-contrast bright waveforms */
+html[data-theme="light"] .field-panel {
+  background: #0d161f;
+  border-color: rgba(17, 28, 38, 0.24);
+  box-shadow: 0 18px 44px rgba(15, 28, 42, 0.22);
+}
+html[data-theme="light"] .svg-diagram {
+  background: #101b24;
+}
